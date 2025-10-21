@@ -74,7 +74,48 @@ def ansi_len(string):
 
 def format_line(data, linestyle):
     """Formats a list of elements using the given line style"""
-    return linestyle.begin + linestyle.sep.join(data) + linestyle.end
+    if not data:
+        return ""
+    
+    # Convert all data elements to strings
+    str_data = [str(item) for item in data]
+    
+    # If linestyle is a dictionary with formatting information
+    if isinstance(linestyle, dict):
+        widths = linestyle.get('widths', [])
+        separator = linestyle.get('separator', ' | ')
+        alignment = linestyle.get('alignment', 'left')
+        
+        if widths:
+            # Parse widths to ensure we have the right number
+            widths = parse_width(widths, len(str_data))
+            
+            # Format each element according to its width and alignment
+            formatted_elements = []
+            for i, (item, width) in enumerate(zip(str_data, widths)):
+                # Calculate actual width considering ANSI sequences
+                actual_len = len(item) - ansi_len(item)
+                padding = max(0, width - actual_len)
+                
+                if alignment == 'right':
+                    formatted_item = ' ' * padding + item
+                elif alignment == 'center':
+                    left_pad = padding // 2
+                    right_pad = padding - left_pad
+                    formatted_item = ' ' * left_pad + item + ' ' * right_pad
+                else:  # left alignment (default)
+                    formatted_item = item + ' ' * padding
+                
+                formatted_elements.append(formatted_item)
+            
+            return separator.join(formatted_elements)
+    
+    # If linestyle is just a separator string
+    elif isinstance(linestyle, str):
+        return linestyle.join(str_data)
+    
+    # Default: space-separated
+    return ' '.join(str_data)
 
 
 def parse_width(width, n):
