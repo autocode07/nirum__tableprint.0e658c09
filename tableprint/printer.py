@@ -192,7 +192,7 @@ def row(values, width=WIDTH, format_spec=FMT, align=ALIGN, style=STYLE):
         "format_spec must be a string or list of strings"
 
     if isinstance(format_spec, string_types):
-        format_spec = [format_spec] * len(list(values))
+        pass
 
     # mapping function for string formatting
     def mapdata(val):
