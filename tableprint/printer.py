@@ -200,15 +200,6 @@ def row(values, width=WIDTH, format_spec=FMT, align=ALIGN, style=STYLE):
         # unpack
         width, datum, prec = val
 
-        if isinstance(datum, string_types):
-            return ('{:%s%i}' % (ALIGNMENTS[align], width + ansi_len(datum))).format(datum)
-
-        elif isinstance(datum, Number):
-            return ('{:%s%i.%s}' % (ALIGNMENTS[align], width, prec)).format(datum)
-
-        else:
-            raise ValueError('Elements in the values array must be strings, ints, or floats')
-
     # string formatter
     data = map(mapdata, zip(widths, values, format_spec))
 
