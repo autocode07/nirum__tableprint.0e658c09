@@ -281,4 +281,4 @@ def dataframe(df, **kwargs):
     df : DataFrame
         A pandas DataFrame with the table to print
     """
-    table(df.values, list(df.columns), **kwargs)
+    print(df.to_string(**kwargs))
